@@ -1,3 +1,4 @@
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,17 +8,22 @@ namespace Alumnos.Jefe
     {
         Maquina maq;
         readonly Contexto ctx = new Contexto();
+        Agente ag;
 
         void Awake()
         {
-            ctx.Fijar("agente", GetComponent<Agente>());
+            ag = GetComponent<Agente>();
+
+            ctx.Fijar("agente", ag);
             ctx.Fijar("ctrl", this);
 
             maq = new Maquina(
                 new List<Estado>
                 {
                     new JefeAparicion(),
-                    new JefeAvanzar()
+                    new JefeAvanzar(),
+                    new JefeMuerto(),
+                    new JefeAtacar()
                 },
                 ctx
             );
@@ -26,6 +32,17 @@ namespace Alumnos.Jefe
         void OnEnable()
         {
             maq.Iniciar("JefeAparicion");
+            ag.salud.AlMorir += AlMorir;
+        }
+
+        void OnDisable()
+        {
+            ag.salud.AlMorir -= AlMorir;
+        }
+
+        void AlMorir(GameObject origen)
+        {
+            maq.CambiarA("JefeMuerto");
         }
 
         void Update()
