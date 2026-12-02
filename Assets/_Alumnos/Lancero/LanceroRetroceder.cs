@@ -20,11 +20,11 @@ namespace Alumnos.Lancero
         {
             tiempoRetroceso += dt;
 
-            Transform hostilTransform = ObtenerHostilTransform();
-            if (hostilTransform != null)
+            Agente hostil = Sensor.HostilMasCercano(agente, 6f);
+            if (hostil != null)
             {
                 Vector3 desde = agente.transform.position;
-                Vector3 hacia = hostilTransform.position;
+                Vector3 hacia = hostil.transform.position;
                 Vector3 alejarse = new Vector3(desde.x - hacia.x, 0f, desde.z - hacia.z).normalized * VELOCIDAD_RETROCESO;
                 agente.cuerpo.Mover(alejarse, dt);
             }
@@ -40,17 +40,6 @@ namespace Alumnos.Lancero
         public override string AlRecibir(string trigger, int valor)
         {
             return null;
-        }
-
-        Transform ObtenerHostilTransform()
-        {
-            var hostil = agente.ObtenerHostilCercano();
-            if (hostil is Transform t)
-            {
-                return t;
-            }
-
-            return hostil is Component comp ? comp.transform : null;
         }
     }
 }
