@@ -1,4 +1,4 @@
-﻿// Assets/_Alumnos/Lancero/LanceroController.cs
+﻿
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -13,12 +13,25 @@ namespace Alumnos.Lancero
         {
             ctx.Fijar("agente", GetComponent<Agente>());
             ctx.Fijar("ctrl", this);
-            maq = new Maquina(new List<Estado> { new LanceroAvanzar(), new LanceroMuerto(), new LanceroAturdido(), new LanceroRetroceder() }, ctx);  
-            
+            maq = new Maquina(new List<Estado>
+            {
+                new LanceroAvanzar(),
+                new LanceroMuerto(),                              
+                new LanceroAturdido(),
+                new LanceroRetroceder(),
+               
+            }, ctx);
         }
 
-        void OnEnable() { maq.Iniciar("LanceroAvanzar"); }
-        void Update() { maq.Actualizar(Time.deltaTime); }
+        void OnEnable()
+        {
+            maq.Iniciar("LanceroAvanzar");
+        }
+
+        void Update()
+        {
+            maq.Actualizar(Time.deltaTime);
+        }
     }
 }
 

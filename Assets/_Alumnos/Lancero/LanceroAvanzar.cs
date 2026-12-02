@@ -1,4 +1,4 @@
-﻿// Assets/_Alumnos/Lancero/LanceroAvanzar.cs
+﻿
 using UnityEngine;
 
 namespace Alumnos.Lancero
@@ -10,8 +10,14 @@ namespace Alumnos.Lancero
             Debug.Log("Lancero: entre a Avanzar");
         }
 
-        public override string Actualizar(float dt) { return null; }  
+        public override string Actualizar(float dt)
+        {
+            return null;
+        }
 
-        public override string AlRecibir(string trigger, int valor) { return null; }
+        public override string AlRecibir(string trigger, int valor)
+        {
+            return null;
+        }
     }
 }
