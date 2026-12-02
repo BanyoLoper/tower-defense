@@ -1,4 +1,5 @@
 
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Alumnos.Jefe
@@ -12,11 +13,16 @@ namespace Alumnos.Jefe
         float tiempo;
         float intervalo = 0.7f;
 
+        float tiempoSensor;
+        readonly List<Agente> hostiles = new List<Agente>();
+
         public override void Entrar(string anterior)
         {
             agente = Ctx.Obtener<Agente>("agente");
+
             golpe = 0;
             tiempo = 0f;
+            tiempoSensor = 0f;
 
             objetivo = Sensor.HostilMasCercano(
                 agente,
@@ -30,6 +36,25 @@ namespace Alumnos.Jefe
         {
             if (agente == null || !agente.Vivo)
                 return null;
+
+            // Revisar hostiles cada 0.2 segundos
+            tiempoSensor += dt;
+
+            if (tiempoSensor >= 0.2f)
+            {
+                tiempoSensor = 0f;
+                hostiles.Clear();
+
+                Sensor.HostilesEnRadio(
+                    agente.Pos,
+                    agente.vistaMetros,
+                    agente.bando,
+                    hostiles
+                );
+
+                if (hostiles.Count >= 3)
+                    return "JefeOndaChoque";
+            }
 
             if (objetivo == null || !objetivo.Vivo)
             {
@@ -64,7 +89,7 @@ namespace Alumnos.Jefe
                 golpe++;
 
                 if (golpe >= 3)
-                    return "JefeAvanzar";
+                    return "JefeOndaChoque";
             }
 
             return null;
