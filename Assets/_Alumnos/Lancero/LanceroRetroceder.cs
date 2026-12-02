@@ -44,13 +44,13 @@ namespace Alumnos.Lancero
 
         Transform ObtenerHostilTransform()
         {
-            var hostil = agente.ObtenerHostilCercano();
-            if (hostil is Transform t)
+            Agente hostil = Sensor.HostilMasCercano(agente, 6f);
+            if (hostil == null)
             {
-                return t;
+                return null;
             }
-
-            return hostil is Component comp ? comp.transform : null;
+            return hostil.transform;
         }
     }
-}
+    }
+
