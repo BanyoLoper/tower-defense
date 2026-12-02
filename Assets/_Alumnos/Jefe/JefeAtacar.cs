@@ -1,6 +1,7 @@
 
-using System.Collections.Generic;
+
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace Alumnos.Jefe
 {
@@ -8,17 +9,20 @@ namespace Alumnos.Jefe
     {
         Agente agente;
         Agente objetivo;
+        JefeController ctrl;
 
         int golpe;
         float tiempo;
+        float tiempoSensor;
+
         float intervalo = 0.7f;
 
-        float tiempoSensor;
         readonly List<Agente> hostiles = new List<Agente>();
 
         public override void Entrar(string anterior)
         {
             agente = Ctx.Obtener<Agente>("agente");
+            ctrl = Ctx.Obtener<JefeController>("ctrl");
 
             golpe = 0;
             tiempo = 0f;
@@ -37,7 +41,6 @@ namespace Alumnos.Jefe
             if (agente == null || !agente.Vivo)
                 return null;
 
-            // Revisar hostiles cada 0.2 segundos
             tiempoSensor += dt;
 
             if (tiempoSensor >= 0.2f)
@@ -69,7 +72,10 @@ namespace Alumnos.Jefe
 
             tiempo += dt;
 
-            if (tiempo >= intervalo)
+            float intervaloActual =
+                ctrl != null && ctrl.FuriaActivada ? 0.35f : 0.7f;
+
+            if (tiempo >= intervaloActual)
             {
                 tiempo = 0f;
 
@@ -104,3 +110,4 @@ namespace Alumnos.Jefe
         }
     }
 }
+
