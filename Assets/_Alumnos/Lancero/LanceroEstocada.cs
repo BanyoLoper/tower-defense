@@ -5,30 +5,26 @@ namespace Alumnos.Lancero
     public class LanceroEstocada : Estado
     {
         Agente agente;
-        float tiempoAtaque;
+        LanceroController ctrl;
 
         public override void Entrar(string anterior)
         {
             agente = Ctx.Obtener<Agente>("agente");
+            ctrl = Ctx.Obtener<LanceroController>("ctrl");
             agente.cuerpo.Detener();
             agente.Animar(Anim.Atacar1);
-            tiempoAtaque = 0f;
-
-            // Aplicar daño al hostil cercano si esta en rango
-            var hostil = agente.ObtenerHostilCercano();
-            if (hostil != null && Vector3.Distance(agente.transform.position, hostil.transform.position) <= 3.2f)
-            {
-                hostil.RecibirDanio(11);
-            }
         }
 
         public override string Actualizar(float dt)
         {
-            tiempoAtaque += dt;
-            var hostil = agente.ObtenerHostilCercano();
+            Agente hostil = Sensor.HostilMasCercano(agente, 6f);
+            if (hostil == null)
+            {
+                return "LanceroAvanzar";
+            }
 
-            // Si el hostil se aleja mas de 3.2m, vuelve a acercarse
-            if (hostil == null || Vector3.Distance(agente.transform.position, hostil.transform.position) > 3.2f)
+            float distancia = Vector3.Distance(agente.transform.position, hostil.transform.position);
+            if (distancia > 3.2f)
             {
                 return "LanceroAcercarse";
             }
