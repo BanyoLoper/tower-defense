@@ -16,7 +16,11 @@ namespace Alumnos.Ladron
             {
                 new LadronMerodear(),
                 new LadronAcercarse(),
-                new LadronMuerto()
+                new LadronMuerto(),
+                new LadronRobar(),
+                new LadronHuir(),
+                new LadronEscapar(),
+                new LadronAturdido()
             }, ctx);   
         }
 

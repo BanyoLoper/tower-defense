@@ -1,16 +1,34 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Alumnos.Tutorial
 {
     public class TutorialBienvenida : Estado
     {
+        float tiempo;
+
         public override void Entrar(string anterior)
         {
-            Debug.Log("Tutorial: entre a Bienvenida");   // prueba de vida: debe salir en la consola al hacer Play
+            tiempo = 0f;
+            Debug.Log("Tutorial: entre a Bienvenida");
+            TextoCentral.I.Mostrar("TUTORIAL", "Bienvenido al tutorial.\nPulsa T para saltar.", Color.white, 4f);
         }
 
-        public override string Actualizar(float dt) { return null; }   // null = quedarse en este estado
+        public override string Actualizar(float dt)
+        {
+            if (Keyboard.current != null && Keyboard.current.tKey.wasPressedThisFrame)
+            {
+                return "TutorialFin";
+            }
 
-        public override string AlRecibir(string trigger, int valor) { return null; }
+            tiempo += dt;
+
+            if (tiempo >= 4f)
+            {
+                return "TutorialElegirPlataforma";
+            }
+
+            return null;
+        }
     }
 }

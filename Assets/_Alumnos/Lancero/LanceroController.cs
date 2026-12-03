@@ -16,10 +16,11 @@ namespace Alumnos.Lancero
             maq = new Maquina(new List<Estado>
             {
                 new LanceroAvanzar(),
-                new LanceroMuerto(),                              
+                new LanceroMuerto(),
+                new LanceroAcercarse(),
+                new LanceroEstocada(),
                 new LanceroAturdido(),
                 new LanceroRetroceder(),
-               
             }, ctx);
         }
 
@@ -34,5 +35,3 @@ namespace Alumnos.Lancero
         }
     }
 }
-
-
