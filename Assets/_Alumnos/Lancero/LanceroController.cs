@@ -14,14 +14,26 @@ namespace Alumnos.Lancero
             ctx.Fijar("agente", GetComponent<Agente>());
             ctx.Fijar("ctrl", this);
 
-            maq = new Maquina(new List<Estado> { new LanceroAvanzar(), new LanceroMuerto(), new LanceroAcercarse(), new LanceroEstocada(),  new LanceroAturdido(), new LanceroRetroceder(), new LanceroFestejo() }, ctx);   
-
-            
+          maq = new Maquina(new List<Estado>
+            {
+                new LanceroAvanzar(),
+                new LanceroMuerto(),
+                new LanceroAcercarse(),
+                new LanceroEstocada(),
+                new LanceroAturdido(),
+                new LanceroRetroceder(),
+                new LanceroFestejo()
+            }, ctx);
         }
 
-        void OnEnable() { maq.Iniciar("LanceroAvanzar"); }
-        void Update() { maq.Actualizar(Time.deltaTime); }
+        void OnEnable()
+        {
+            maq.Iniciar("LanceroAvanzar");
+        }
+
+        void Update()
+        {
+            maq.Actualizar(Time.deltaTime);
+        }
     }
 }
-
-
