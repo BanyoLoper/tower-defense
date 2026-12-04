@@ -23,7 +23,9 @@ namespace Alumnos.Jefe
                     new JefeAparicion(),
                     new JefeAvanzar(),
                     new JefeMuerto(),
-                    new JefeAtacar()
+                    new JefeAtacar(),
+                    new JefeInvocar(),
+                    new JefeOndaChoque()
                 },
                 ctx
             );

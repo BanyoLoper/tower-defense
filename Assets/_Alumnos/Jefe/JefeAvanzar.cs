@@ -8,12 +8,14 @@ namespace Alumnos.Jefe
         Agente agente;
         Cuerpo cuerpo;
         int puntoActual;
+        float tiempoInvocacion;
 
         public override void Entrar(string anterior)
         {
             agente = Ctx.Obtener<Agente>("agente");
             cuerpo = agente.cuerpo;
             puntoActual = 0;
+            tiempoInvocacion = 0f;
 
             agente.Animar(Anim.Caminar);
 
@@ -24,6 +26,14 @@ namespace Alumnos.Jefe
         {
             if (agente == null || cuerpo == null)
                 return null;
+
+            tiempoInvocacion += dt;
+
+            if (tiempoInvocacion >= 15f)
+            {
+                tiempoInvocacion = 0f;
+                return "JefeInvocar";
+            }
 
             Vector3 destino;
 
@@ -36,20 +46,14 @@ namespace Alumnos.Jefe
                 distancia.y = 0f;
 
                 if (distancia.magnitude < 0.5f)
-                {
                     puntoActual++;
-                }
             }
 
             if (Ruta.Puntos != null &&
                 puntoActual < Ruta.Puntos.Length)
-            {
                 destino = Ruta.Puntos[puntoActual];
-            }
             else
-            {
                 destino = Ruta.Granero;
-            }
 
             Vector3 direccion = destino - agente.Pos;
             direccion.y = 0f;
@@ -70,6 +74,9 @@ namespace Alumnos.Jefe
 
         public override string AlRecibir(string trigger, int valor)
         {
+            if (trigger == "muerte")
+                return "JefeMuerto";
+
             return null;
         }
     }
