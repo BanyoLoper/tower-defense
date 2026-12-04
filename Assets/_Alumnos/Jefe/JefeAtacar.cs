@@ -1,5 +1,7 @@
 
+
 using UnityEngine;
+using System.Collections.Generic;
 
 namespace Alumnos.Jefe
 {
@@ -7,16 +9,24 @@ namespace Alumnos.Jefe
     {
         Agente agente;
         Agente objetivo;
+        JefeController ctrl;
 
         int golpe;
         float tiempo;
+        float tiempoSensor;
+
         float intervalo = 0.7f;
+
+        readonly List<Agente> hostiles = new List<Agente>();
 
         public override void Entrar(string anterior)
         {
             agente = Ctx.Obtener<Agente>("agente");
+            ctrl = Ctx.Obtener<JefeController>("ctrl");
+
             golpe = 0;
             tiempo = 0f;
+            tiempoSensor = 0f;
 
             objetivo = Sensor.HostilMasCercano(
                 agente,
@@ -31,6 +41,24 @@ namespace Alumnos.Jefe
             if (agente == null || !agente.Vivo)
                 return null;
 
+            tiempoSensor += dt;
+
+            if (tiempoSensor >= 0.2f)
+            {
+                tiempoSensor = 0f;
+                hostiles.Clear();
+
+                Sensor.HostilesEnRadio(
+                    agente.Pos,
+                    agente.vistaMetros,
+                    agente.bando,
+                    hostiles
+                );
+
+                if (hostiles.Count >= 3)
+                    return "JefeOndaChoque";
+            }
+
             if (objetivo == null || !objetivo.Vivo)
             {
                 objetivo = Sensor.HostilMasCercano(
@@ -44,7 +72,10 @@ namespace Alumnos.Jefe
 
             tiempo += dt;
 
-            if (tiempo >= intervalo)
+            float intervaloActual =
+                ctrl != null && ctrl.FuriaActivada ? 0.35f : 0.7f;
+
+            if (tiempo >= intervaloActual)
             {
                 tiempo = 0f;
 
@@ -64,7 +95,7 @@ namespace Alumnos.Jefe
                 golpe++;
 
                 if (golpe >= 3)
-                    return "JefeAvanzar";
+                    return "JefeOndaChoque";
             }
 
             return null;
@@ -79,3 +110,4 @@ namespace Alumnos.Jefe
         }
     }
 }
+

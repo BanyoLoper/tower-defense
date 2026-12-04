@@ -1,4 +1,5 @@
 
+
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -9,6 +10,8 @@ namespace Alumnos.Jefe
         Maquina maq;
         readonly Contexto ctx = new Contexto();
         Agente ag;
+
+        public bool FuriaActivada { get; private set; }
 
         void Awake()
         {
@@ -23,7 +26,10 @@ namespace Alumnos.Jefe
                     new JefeAparicion(),
                     new JefeAvanzar(),
                     new JefeMuerto(),
-                    new JefeAtacar()
+                    new JefeAtacar(),
+                    new JefeInvocar(),
+                    new JefeOndaChoque(),
+                    new JefeFuria()
                 },
                 ctx
             );
@@ -32,17 +38,31 @@ namespace Alumnos.Jefe
         void OnEnable()
         {
             maq.Iniciar("JefeAparicion");
+
             ag.salud.AlMorir += AlMorir;
+            ag.salud.AlDanar += AlDanar;
         }
 
         void OnDisable()
         {
             ag.salud.AlMorir -= AlMorir;
+            ag.salud.AlDanar -= AlDanar;
         }
 
         void AlMorir(GameObject origen)
         {
             maq.CambiarA("JefeMuerto");
+        }
+
+        void AlDanar(float cantidad, GameObject origen)
+        {
+            if (!FuriaActivada && ag.salud.Porcentaje < 0.5f)
+            {
+                FuriaActivada = true;
+                maq.CambiarA("JefeFuria");
+
+                Debug.Log("Jefe: ¡ENTRÓ EN FURIA!");
+            }
         }
 
         void Update()
