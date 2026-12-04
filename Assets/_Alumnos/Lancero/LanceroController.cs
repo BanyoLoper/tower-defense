@@ -1,4 +1,4 @@
-﻿// Assets/_Alumnos/Lancero/LanceroController.cs
+﻿
 using System.Collections.Generic;
 using UnityEngine;
 

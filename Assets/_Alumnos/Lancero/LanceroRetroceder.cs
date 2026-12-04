@@ -41,5 +41,16 @@ namespace Alumnos.Lancero
         {
             return null;
         }
+
+        Transform ObtenerHostilTransform()
+        {
+            Agente hostil = Sensor.HostilMasCercano(agente, 6f);
+            if (hostil == null)
+            {
+                return null;
+            }
+            return hostil.transform;
+        }
     }
-}
+    }
+
